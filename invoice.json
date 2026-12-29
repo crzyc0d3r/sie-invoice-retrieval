@@ -1,0 +1,8 @@
+{
+  "question": "Who issued the invoice and what is the amount due?",
+  "passages": [
+    "Invoice INV-4471 was issued by Northwind Logistics on 14 March 2026.",
+    "The total amount due is $18,240, payable within 30 days.",
+    "The cafeteria menu changes every Monday and Thursday."
+  ]
+}

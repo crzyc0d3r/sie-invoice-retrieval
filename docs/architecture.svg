@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 960 890" width="960" height="890" role="img" aria-labelledby="title description">
+  <title id="title">Invoice retrieval through one SIE client</title>
+  <desc id="description">The numbered path shows call order. MiniLM encodes three passages for inspection.
+    A cross-encoder scores the original texts against the question. GLiNER marks the organization and
+    date in the first-ranked passage. The CPU run stops here. Optional Qwen generation uses the question
+    and both top passages to include the amount due, leaving out the cafeteria menu.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; font-size: 21px; fill: #c0cfe2; }
+      .h { font-size: 29px; font-weight: 700; fill: #f6f9ff; letter-spacing: -.45px; }
+      .small { font-size: 19px; font-weight: 600; }
+      .mint { fill: #57e0cb; }
+      .blue { fill: #8eb5ff; }
+      .dark { fill: #101b2a; font-weight: 650; }
+      .middle { text-anchor: middle; }
+      .end { text-anchor: end; font-variant-numeric: tabular-nums; }
+      .path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+      .rule { stroke: #304157; stroke-width: 1.6; }
+    </style>
+    <path id="down" d="M-7 -10L0 1 7 -10Z" fill="#57e0cb"/>
+    <circle id="step" r="22" fill="#57e0cb"/>
+    <g id="doc">
+      <rect width="25" height="30" rx="4" stroke="#304157" stroke-width="2" fill="#dae8fa"/>
+      <path d="M6 8h13M6 15h13M6 22h8" stroke="#304157" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="dots" fill="#b5c7de">
+      <circle r="2.5"/><circle cx="10" r="2.5"/><circle cx="20" r="2.5"/>
+    </g>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="888" rx="26" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <text x="36" y="49" class="h">One SIE client</text>
+  <text x="924" y="48" class="end">Invoice INV-4471</text>
+  <rect x="34" y="72" width="892" height="62" rx="31" fill="#dae8fa"/>
+  <text x="63" y="111" class="dark" style="font-size:23px">Who issued the invoice and what is the amount due?</text>
+  <path d="M654 86v34" stroke="#94acc7" stroke-width="2"/>
+  <use xlink:href="#doc" x="688" y="83"/>
+  <use xlink:href="#doc" x="696" y="88"/>
+  <use xlink:href="#doc" x="704" y="93"/>
+  <text class="dark" x="747" y="111">3 passages</text>
+
+  <!-- This spine represents execution order. Each stage names its own data inputs. -->
+  <g class="path" stroke="#57e0cb">
+    <path d="M61 134v23M61 218v100M61 379v143M61 584v100M61 745v57q0 25 25 25h14"/>
+  </g>
+  <use xlink:href="#down" x="61" y="164"/>
+  <use xlink:href="#down" x="61" y="325"/>
+  <use xlink:href="#down" x="61" y="529"/>
+  <use xlink:href="#down" x="61" y="691"/>
+  <use xlink:href="#down" transform="translate(106 827) rotate(-90)"/>
+  <path class="rule" d="M109 302H920M109 503H920M109 677H920"/>
+
+  <!-- Each row sketches one dense vector, with dimensions omitted in the middle. -->
+  <use xlink:href="#step" x="61" y="193"/>
+  <text class="middle dark" x="61" y="200">1</text>
+  <text class="h" x="109" y="202">Encode passages</text>
+  <text x="109" y="239">MiniLM returns one vector per</text>
+  <text x="109" y="267">passage for inspection.</text>
+  <g transform="translate(507 173)">
+    <path class="path" d="M0 0h-10v79H0M381 0h10v79h-10" stroke="#8eb5ff"/>
+    <g stroke-width="17" stroke-dasharray="18 5" stroke="#8eb5ff" opacity=".25">
+      <path d="M10 14h294m31 0h41M10 39h294m31 0h41M10 64h294m31 0h41"/>
+    </g>
+    <g stroke-width="17">
+      <path stroke="#8eb5ff" d="M10 14h18m51 0h18m74 0h18m5 0h18m51 0h18m77 0h18M56 39h18m51 0h18m5 0h18m74 0h18m28 0h18M33 64h18m51 0h18m74 0h18m28 0h18m77 0h18"/>
+      <path stroke="#57e0cb" d="M56 14h18m51 0h18m74 0h18m51 0h18M10 39h18m74 0h18m74 0h18m123 0h18M79 64h18m51 0h18m51 0h18m123 0h18"/>
+    </g>
+    <use xlink:href="#dots" x="310" y="14"/>
+    <use xlink:href="#dots" x="310" y="39"/>
+    <use xlink:href="#dots" x="310" y="64"/>
+    <text class="middle small" x="190" y="106">3 vectors × 384 dimensions</text>
+  </g>
+
+  <!-- Signed logits from the example run. The axis marks zero. -->
+  <use xlink:href="#step" x="61" y="354"/>
+  <text class="middle dark" x="61" y="361">2</text>
+  <text class="h" x="109" y="363">Score the texts</text>
+  <text x="109" y="402">A cross-encoder reads</text>
+  <text x="109" y="430">each original passage</text>
+  <text x="109" y="458">with the question.</text>
+  <text x="424" y="339" class="small">Passage by rank</text>
+  <text x="738" y="339" class="middle small">0</text>
+  <text x="907" y="339" class="small end">Logit</text>
+  <path d="M738 350v128" stroke="#8597ae" stroke-width="2"/>
+  <g class="small">
+    <text x="424" y="380" class="mint">1st  Invoice</text>
+    <text x="424" y="423" class="blue">2nd  Terms</text>
+    <text x="424" y="466">3rd  Cafeteria</text>
+  </g>
+  <rect x="738" y="364" width="45.1" height="18" rx="4" fill="#57e0cb"/>
+  <rect x="722.1" y="407" width="15.9" height="18" rx="4" fill="#8eb5ff"/>
+  <rect x="566.6" y="450" width="171.4" height="18" rx="4" fill="#8294ad"/>
+  <text x="907" y="380" class="end mint">3.009</text>
+  <text x="907" y="423" class="end blue">−1.061</text>
+  <text x="907" y="466" class="end">−11.425</text>
+
+  <use xlink:href="#step" x="61" y="558"/>
+  <text class="middle dark" x="61" y="565">3</text>
+  <text class="h" x="109" y="567">Extract fields</text>
+  <text x="109" y="603">GLiNER reads the top hit.</text>
+  <path d="M61 641h30" class="path" stroke="#ffad79" stroke-dasharray="6 7"/>
+  <rect x="90" y="635" width="12" height="12" rx="2" fill="#ffad79"/>
+  <text class="small" x="116" y="648" style="fill:#ffad79">CPU run ends here</text>
+  <text x="422" y="547" class="small">Invoice INV-4471 was issued by</text>
+  <rect x="420" y="561" width="236" height="39" rx="7" fill="#15413e"/>
+  <text class="mint middle" x="538" y="588">Northwind Logistics</text>
+  <text class="middle" x="688" y="588">on</text>
+  <rect x="719" y="561" width="191" height="39" rx="7" fill="#15413e"/>
+  <text class="mint middle" x="814" y="588">14 March 2026</text>
+  <path d="M427 597v5h222v-5M538 602v13M726 597v5h177v-5M814 602v13" class="path" stroke="#57e0cb"/>
+  <text class="middle small" x="538" y="641">Organization</text>
+  <text class="middle small" x="814" y="641">Date</text>
+
+  <!-- Generation uses two ranked texts, independently of the extracted spans. -->
+  <use xlink:href="#step" x="61" y="720"/>
+  <text class="middle dark" x="61" y="727">4</text>
+  <text class="h" x="109" y="729">Generate an answer</text>
+  <text x="109" y="765">Optional Qwen call on GPU</text>
+  <text class="middle small" x="528" y="723">Question</text>
+  <text class="middle mint" x="688" y="723">Invoice</text>
+  <text class="middle blue" x="847" y="723">Terms</text>
+  <path class="path" d="M528 738v1q0 15 15 15h145v27M688 738v16" stroke="#57e0cb"/>
+  <path class="path" d="M847 738v1q0 15-15 15H688" stroke="#8eb5ff"/>
+  <circle cx="688" cy="754" r="5" fill="#f6f9ff"/>
+  <use xlink:href="#down" x="688" y="786"/>
+  <rect x="115" y="796" width="811" height="62" rx="31" fill="#dae8fa"/>
+  <text class="dark" x="147" y="835">Northwind Logistics issued the invoice for $18,240.</text>
+  <path d="M707 810v34" stroke="#94acc7" stroke-width="2"/>
+  <text class="dark middle" x="808" y="835">Token usage</text>
+</svg>

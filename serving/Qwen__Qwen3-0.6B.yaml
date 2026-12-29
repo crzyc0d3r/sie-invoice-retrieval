@@ -1,0 +1,19 @@
+sie_id: Qwen/Qwen3-0.6B
+remote_backed: true
+routing:
+  policy: remote_only
+inputs:
+  text: true
+max_sequence_length: 4096
+tasks:
+  generate:
+    context_length: 4096
+    max_output_tokens: 64
+profiles:
+  default:
+    adapter_path: sie_server.adapters.remote.sie:SieUpstreamAdapter
+    max_batch_tokens: 4096
+    adapter_options:
+      loadtime:
+        upstream: qwen
+        upstream_model: Qwen/Qwen3-0.6B
